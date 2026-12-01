@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102c30"><meta name="description" content="Guardiões da Chapada: o jogo original, com imagens carregadas por etapa e controles por toque.">
+<title>Guardiões da Chapada — Celular</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#102c30;color:#fff1c7;font-family:system-ui,-apple-system,sans-serif}body{height:100dvh;overflow:hidden}main{height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#2b6255,#102c30 72%)}article{text-align:center;max-width:560px}h1{font-size:clamp(32px,7vw,56px);line-height:1.05;letter-spacing:-1.5px;margin:16px 0;color:#fff1c7}p{font-size:17px;line-height:1.55;color:#cde5d5;margin:14px auto;max-width:440px}.badge{display:inline-block;border:1px solid #729b80;padding:6px 12px;border-radius:40px;font-size:14px;color:#f7d887}button,a.button{display:inline-block;font:800 18px system-ui;color:#153d3d;background:#ffd274;border:2px solid #ffe7b2;border-radius:20px;padding:16px 30px;box-shadow:0 5px 0 #936a30;cursor:pointer;text-decoration:none;touch-action:manipulation}button:active{transform:translateY(3px);box-shadow:0 2px 0 #936a30}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:5px}.hint{font-size:14px;max-width:380px}iframe{width:100%;height:100%;border:0;display:block;background:#102c30}#fallback{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:100;background:#173e40;border:1px solid #729b80;border-radius:16px;padding:12px;text-align:center;width:min(92%,420px)}#fallback a{color:#ffd274;font-weight:bold}#fallback button{font-size:13px;padding:5px 12px;border-radius:10px;box-shadow:none;margin-left:12px}[hidden]{display:none!important}
+</style>
+</head>
+<body><main id="welcome"><article><span class="badge">25 geossítios · versão leve</span><h1>Guardiões<br>da Chapada</h1><p>Explore a paisagem, descubra sua história e enfrente os desafios da geodiversidade.</p><button id="start">Jogar no celular</button><p class="hint">Use o celular deitado. As imagens serão carregadas conforme aparecem no jogo.</p><noscript><p>Ative o JavaScript para jogar.</p></noscript></article></main>
+<iframe id="game" title="Jogo Guardiões da Chapada" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+<aside id="fallback" hidden>O jogo não abriu?<br><a href="game.html?v=2" target="_top">Abrir o jogo diretamente</a><button id="dismiss">Fechar</button></aside>
+<script>
+const start=document.getElementById('start'),game=document.getElementById('game'),welcome=document.getElementById('welcome'),fallback=document.getElementById('fallback');
+start.onclick=()=>{welcome.hidden=true;game.hidden=false;game.src='game.html?v=2';setTimeout(()=>{if(!game.contentDocument?.body?.dataset.lazyReady)fallback.hidden=false;},30000);};
+document.getElementById('dismiss').onclick=()=>fallback.hidden=true;
+</script></body></html>

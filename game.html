@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<!-- Created with https://packager.turbowarp.org/ -->
+<html>
+<head>
+  <meta charset="utf-8">
+<meta name="description" content="Explore 25 geossítios da Chapada dos Guimarães. O jogo original com controles para celular, perguntas e atividades de geodiversidade.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <!-- We only include this to explicitly loosen the CSP of various packager environments. It does not provide any security. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:">
+  <title>Guardiões da Chapada</title>
+  <style>
+    body {
+      color: #fff1c7;
+      font-family: sans-serif;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    :root, body.is-fullscreen {
+      background-color: #102c30;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    h1 {
+      font-weight: normal;
+    }
+    a {
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    #app, #loading, #error, #launch {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #102c30;
+    }
+    #launch {
+      background-color: rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+    .green-flag {
+      width: 80px;
+      height: 80px;
+      padding: 16px;
+      border-radius: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      border: 3px solid hsla(0, 100%, 100%, 1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+    }
+    #loading {
+      
+    }
+    .progress-bar-outer {
+      border: 1px solid currentColor;
+      height: 10px;
+      width: 200px;
+      max-width: 200px;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      width: 0;
+      background-color: currentColor;
+    }
+    .loading-text, noscript {
+      font-weight: normal;
+      font-size: 36px;
+      margin: 0 0 16px;
+    }
+    .loading-image {
+      margin: 0 0 16px;
+    }
+    #error-message, #error-stack {
+      font-family: monospace;
+      max-width: 600px;
+      white-space: pre-wrap;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    #error-stack {
+      text-align: left;
+      max-height: 200px;
+      overflow: auto;
+    }
+    .control-button {
+      width: 2rem;
+      height: 2rem;
+      padding: 0.375rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      border: 0;
+      border-radius: 4px;
+    }
+    .control-button-highlight:hover {
+      background: #f7c96126;
+    }
+    .control-button-highlight.active {
+      background: #f7c96159;
+    }
+    .fullscreen-button {
+      background: white;
+    }
+    .standalone-fullscreen-button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      border-radius: 0 0 0 4px;
+      padding: 4px;
+      cursor: pointer;
+    }
+    .sc-canvas {
+      cursor: auto;
+    }
+    .sc-monitor-root[data-opcode^="data_"] .sc-monitor-value-color {
+      background-color: #ff8c1a;
+    }
+    .sc-monitor-row-value-outer {
+      background-color: #fc662c;
+    }
+    .sc-monitor-row-value-editing .sc-monitor-row-value-outer {
+      background-color: #e25b27;
+    }
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#102c30}
+body{height:100dvh;display:grid;grid-template-rows:42px minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+#app{position:relative;min-width:0;min-height:0;overflow:hidden;touch-action:none}
+#asset-status{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:20;padding:8px 14px;border-radius:16px;background:#102c30e8;color:#ffe4a2;font-size:14px;max-width:90%;text-align:center;pointer-events:none}
+#chapada-top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 10px;background:#163a3e;border-bottom:1px solid #31575a;color:#fff1c7}
+#chapada-title{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chapada-actions{display:flex;gap:6px}
+button{font:700 14px system-ui;border:1px solid #759b90;background:#23534f;color:#fff4d2;border-radius:14px;padding:9px 12px;cursor:pointer;touch-action:none;box-shadow:0 3px 0 #071e22}
+button:focus-visible{outline:3px solid #ffd875;outline-offset:2px}
+button:active,button.held,button[aria-pressed=true]{background:#f5ca6a;color:#163a3e;transform:translateY(2px);box-shadow:0 1px 0 #071e22}
+#chapada-actions button{font-size:12px;padding:5px 9px;min-height:30px;border-radius:10px}
+#chapada-deck{display:flex;gap:8px;justify-content:center;align-items:center;min-height:66px;padding:7px 10px 9px;background:#163a3e;border-top:1px solid #31575a;touch-action:none}
+#chapada-deck button{min-width:52px;min-height:48px;flex-shrink:0}
+#chapada-deck svg{width:25px;height:25px;display:block;fill:currentColor;image-rendering:pixelated}
+#chapada-deck .gold{background:#f5ca6a;color:#163a3e;border-color:#ffe9aa}
+#chapada-deck .control-group{display:flex;gap:6px}
+#chapada-deck [hidden]{display:none!important}
+#launch{z-index:30;background:radial-gradient(ellipse at center,#235851e8,#102c30fa);cursor:pointer;text-align:center;gap:14px;padding:24px}
+#launch .green-flag{display:none}
+#launch .start-name{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-1px;margin:0;color:#fff1c7;max-width:600px}
+#launch .start-copy{font-size:16px;line-height:1.5;max-width:400px;margin:0;color:#c3ddd0}
+#launch .start-button{font-size:18px;background:#f5ca6a;color:#153b3c;padding:16px 30px;border-radius:20px;border:2px solid #ffe6a6;box-shadow:0 6px 0 #8b682f}
+#loading{z-index:40;background:#102c30;padding:24px;text-align:center;gap:18px}
+.loading-text{font-size:clamp(20px,4vw,30px)}
+.progress-bar-outer{border-radius:12px;overflow:hidden;max-width:80vw;width:320px;border:1px solid #739c86;height:16px;background:#173e40}
+.progress-bar-inner{background:#f5ca6a!important}
+#error{z-index:60;background:#102c30;padding:24px;text-align:center;gap:16px}
+#error h1{font-size:24px}
+#error summary{font-size:14px;overflow-wrap:anywhere}
+#error-stack{max-height:30vh;overflow:auto;font-size:12px}
+#chapada-help{position:fixed;inset:0;z-index:70;background:#071e22c9;display:grid;place-items:center;padding:18px}
+#chapada-help[hidden]{display:none}
+#chapada-help article{width:min(480px,100%);max-height:90dvh;overflow:auto;border:1px solid #739c86;border-radius:24px;background:#173e40;padding:24px;box-shadow:0 20px 80px #0008}
+#chapada-help h2{margin-top:0;color:#ffe6a6}
+#chapada-help p{font-size:16px;line-height:1.55;color:#e5efdb}
+.screen[hidden]{display:none!important}
+@media(max-width:500px){#chapada-title{font-size:12px}#chapada-actions{gap:4px}#chapada-actions button{padding:5px 7px}#chapada-deck{gap:6px;padding-left:5px;padding-right:5px}#chapada-deck button{min-width:44px;padding:8px;min-height:48px;font-size:12px}#chapada-deck .control-group{gap:4px}}
+@media(max-height:420px){body{grid-template-rows:34px minmax(0,1fr) auto}#chapada-top{padding:2px 8px}#chapada-deck{min-height:54px;padding-top:4px;padding-bottom:5px}#chapada-deck button{min-height:42px;padding:6px 12px}}
+
+  </style>
+  <meta name="theme-color" content="#102c30">
+  
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="launch" class="screen" hidden title="Click to start">
+    <div class="green-flag">
+      <svg viewBox="0 0 16.63 17.5" width="42" height="44">
+        <defs><style>.cls-1,.cls-2{fill:#4cbf56;stroke:#45993d;stroke-linecap:round;stroke-linejoin:round;}.cls-2{stroke-width:1.5px;}</style></defs>
+        <path class="cls-1" d="M.75,2A6.44,6.44,0,0,1,8.44,2h0a6.44,6.44,0,0,0,7.69,0V12.4a6.44,6.44,0,0,1-7.69,0h0a6.44,6.44,0,0,0-7.69,0"/>
+        <line class="cls-2" x1="0.75" y1="16.75" x2="0.75" y2="0.75"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="loading" class="screen">
+    <noscript>Enable JavaScript</noscript>
+    <h1 class="loading-text">Preparando sua expedição…</h1>
+    
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="loading-inner"></div></div>
+  </div>
+
+  <div id="error" class="screen" hidden>
+    <h1>Error</h1>
+    <details>
+      <summary id="error-message"></summary>
+      <p id="error-stack"></p>
+    </details>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const appElement = document.getElementById('app');
+    const launchScreen = document.getElementById('launch');
+    const loadingScreen = document.getElementById('loading');
+    const loadingInner = document.getElementById('loading-inner');
+    const errorScreen = document.getElementById('error');
+    const errorScreenMessage = document.getElementById('error-message');
+    const errorScreenStack = document.getElementById('error-stack');
+
+    const handleError = (error) => {
+      console.error(error);
+      if (!errorScreen.hidden) return;
+      errorScreen.hidden = false;
+      errorScreenMessage.textContent = '' + error;
+      let debug = error && error.stack || 'no stack';
+      debug += '\nUser agent: ' + navigator.userAgent;
+      errorScreenStack.textContent = debug;
+    };
+    const setProgress = (progress) => {
+      if (loadingInner) loadingInner.style.width = progress * 100 + '%';
+    };
+    const interpolate = (a, b, t) => a + t * (b - a);
+
+    try {
+      setProgress(0.1);
+
+      const scaffolding = new Scaffolding.Scaffolding();
+      scaffolding.width = 480;
+      scaffolding.height = 360;
+      scaffolding.resizeMode = "preserve-ratio";
+      scaffolding.editableLists = false;
+      scaffolding.usePackagedRuntime = true;
+      scaffolding.setup();
+      scaffolding.appendTo(appElement);
+
+      const vm = scaffolding.vm;
+      window.scaffolding = scaffolding;
+      window.vm = scaffolding.vm;
+      window.Scratch = {
+        vm,
+        renderer: vm.renderer,
+        audioEngine: vm.runtime.audioEngine,
+        bitmapAdapter: vm.runtime.v2BitmapAdapter,
+        videoProvider: vm.runtime.ioDevices.video.provider
+      };
+
+      scaffolding.setUsername("player####".replace(/#/g, () => Math.floor(Math.random() * 10)));
+      scaffolding.setAccentColor("#f7c961");
+
+      try {
+        ;
+      } catch (error) {
+        console.error(error);
+      }
+
+      vm.setTurboMode(false);
+      if (vm.setInterpolation) vm.setInterpolation(false);
+      if (vm.setFramerate) vm.setFramerate(30);
+      if (vm.renderer.setUseHighQualityRender) vm.renderer.setUseHighQualityRender(false);
+      if (vm.setRuntimeOptions) vm.setRuntimeOptions({
+        fencing: true,
+        miscLimits: true,
+        maxClones: 300,
+      });
+      if (vm.setCompilerOptions) vm.setCompilerOptions({
+        enabled: true,
+        warpTimer: false
+      });
+      if (vm.renderer.setMaxTextureDimension) vm.renderer.setMaxTextureDimension(1024);
+
+      // enforcePrivacy threat model only makes sense in the editor
+      if (vm.runtime.setEnforcePrivacy) vm.runtime.setEnforcePrivacy(false);
+
+      if (typeof ScaffoldingAddons !== 'undefined') {
+        ScaffoldingAddons.run(scaffolding, {"gamepad":false,"pointerlock":false,"specialCloudBehaviors":false,"unsafeCloudBehaviors":false,"pause":false});
+      }
+
+      scaffolding.setExtensionSecurityManager({
+        getSandboxMode: () => 'unsandboxed',
+        canLoadExtensionFromProject: () => true
+      });
+      for (const extension of []) {
+        vm.extensionManager.loadExtensionURL(extension);
+      }
+
+    } catch (e) {
+      handleError(e);
+    }
+  </script>
+  <script>
+    try {
+      // Decode only costumes currently on screen. Original costume order, names,
+// logical dimensions, anchors, blocks and all educational content stay intact.
+(() => {
+  const originalLoad=scaffolding.loadProject.bind(scaffolding);
+  const renderer=vm.renderer;
+  const MAX_BYTES=20*1024*1024,MAX_PARALLEL=3;
+  const cache=new Map(),records=new WeakMap(),drawables=new Map();
+  let placeholder=null,bytes=0,active=0,started=false,tick=0;
+  let wanted=new Set(),queue=[],pending=new Set(),failures=0;
+  const attempts=new Map();
+  const indicator=document.createElement('div');indicator.id='asset-status';indicator.hidden=true;
+  indicator.setAttribute('role','status');indicator.textContent='Carregando paisagem…';document.getElementById('app').append(indicator);
+  const originalGetSize=renderer.getCurrentSkinSize.bind(renderer);
+  renderer.getCurrentSkinSize=id=>{
+    const target=drawables.get(id),costume=target?.sprite.costumes[target.currentCostume];
+    const record=costume&&records.get(costume);
+    return record?.webSize||originalGetSize(id);
+  };
+  const refresh=costume=>{
+    for(const t of vm.runtime.targets)if(t.sprite.costumes[t.currentCostume]===costume){
+      renderer.updateDrawableSkinId(t.drawableID,costume.skinId);
+      t.emitVisualChange();
+    }
+    vm.runtime.requestRedraw();
+  };
+  const updateStats=()=>{
+    document.body.dataset.imageBytes=String(bytes);
+    document.body.dataset.imageCache=String(cache.size);
+    document.body.dataset.imagePending=String(active+queue.length);
+    document.body.dataset.imageErrors=String(failures);
+  };
+  function evict(){
+    if(bytes<=MAX_BYTES)return;
+    const entries=[...cache.entries()].filter(([key])=>!wanted.has(key)).sort((a,b)=>a[1].last-b[1].last);
+    for(const [key,entry] of entries){
+      if(bytes<=MAX_BYTES)break;
+      for(const c of entry.refs){c.skinId=placeholder;refresh(c);}
+      renderer.destroySkin(entry.skin);bytes-=entry.bytes;cache.delete(key);
+    }
+  }
+  function request(costume){
+    const record=records.get(costume);if(!record)return;
+    const key=record.key;
+    const cached=cache.get(key);
+    if(cached){cached.last=++tick;cached.refs.add(costume);if(costume.skinId!==cached.skin){costume.skinId=cached.skin;refresh(costume);}return;}
+    if(!pending.has(key)&&(attempts.get(key)||0)<2){pending.add(key);queue.push(record);}
+  }
+  async function readImage(url){
+    const response=await fetch(url,{cache:'force-cache'});if(!response.ok)throw new Error('Imagem: HTTP '+response.status);
+    const blob=await response.blob();
+    // HTMLImageElement also supports iOS versions without createImageBitmap.
+    const urlObject=URL.createObjectURL(blob),image=new Image();
+    try{await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('Não foi possível ler a imagem'));image.src=urlObject;});return image;}
+    finally{URL.revokeObjectURL(urlObject);}
+  }
+  function pump(){
+    // Discard pending images no longer needed after changing stage or panel.
+    queue=queue.filter(record=>{if(wanted.has(record.key))return true;pending.delete(record.key);return false;});
+    while(active<MAX_PARALLEL&&queue.length){
+      const record=queue.shift();active++;attempts.set(record.key,(attempts.get(record.key)||0)+1);
+      readImage('./assets/'+record.md5ext).then(image=>{
+        const res=record.bitmapResolution||1;
+        // Direct native-resolution upload avoids Scratch's automatic 1x -> 2x
+        // bitmap expansion (4x the decoded pixels for this mobile artwork).
+        const skin=renderer.createBitmapSkin(image,res,[record.rotationCenterX/res,record.rotationCenterY/res]);
+        const refs=new Set();
+        for(const t of vm.runtime.targets.filter(t=>t.isOriginal))for(const c of t.sprite.costumes){
+          if(records.get(c)?.key===record.key){c.skinId=skin;refs.add(c);refresh(c);}
+        }
+        const size=image.naturalWidth*image.naturalHeight*4;
+        cache.set(record.key,{skin,refs,bytes:size,last:++tick});bytes+=size;attempts.delete(record.key);
+        evict();
+      }).catch(error=>{failures++;console.error(error);indicator.textContent='Falha na imagem. Confira a conexão e atualize a página.';})
+      .finally(()=>{pending.delete(record.key);active--;updateStats();pump();});
+    }
+    updateStats();
+  }
+  function sync(){
+    if(!started)return;
+    wanted=new Set();
+    const visible=[];
+    for(const t of vm.runtime.targets){
+      drawables.set(t.drawableID,t);
+      if(t.isStage||t.visible){
+        const c=t.sprite.costumes[t.currentCostume],record=records.get(c);
+        if(record){wanted.add(record.key);visible.push(c);}
+        // Small animation sets are kept together to avoid missing walk frames.
+        if(t.getName()==='Explorador'||t.getName().startsWith('Fóssil inimigo')){
+          for(const item of t.sprite.costumes){const r=records.get(item);if(r){wanted.add(r.key);visible.push(item);}}
+        }
+      }
+    }
+    for(const c of visible)request(c);
+    const missing=visible.some(c=>!cache.has(records.get(c).key));
+    indicator.hidden=!missing;
+    if(!failures)indicator.textContent='Carregando paisagem…';
+    evict();pump();
+  }
+  scaffolding.loadProject=async data=>{
+    const project=JSON.parse(new TextDecoder().decode(data));
+    const metadata=new Map();
+    for(const target of project.targets){
+      metadata.set(target.name,{size:target.size,costumes:target.costumes.map(c=>({...c}))});
+      for(const c of target.costumes)if(c.dataFormat==='png'){
+        c.assetId='lazy-placeholder';c.md5ext='lazy-placeholder.png';c.bitmapResolution=2;
+        c.rotationCenterX=0;c.rotationCenterY=0;
+      }
+    }
+    await originalLoad(JSON.stringify(project));
+    const oldSkins=new Set();
+    placeholder=renderer.createBitmapSkin(new ImageData(1,1),1,[0,0]);
+    for(const t of vm.runtime.targets.filter(t=>t.isOriginal)){
+      const original=metadata.get(t.getName());
+      t.sprite.costumes.forEach((c,index)=>{
+        const r=original.costumes[index];if(r.dataFormat!=='png')return;
+        oldSkins.add(c.skinId);
+        const key=[r.md5ext,r.bitmapResolution||1,r.rotationCenterX,r.rotationCenterY].join(':');
+        records.set(c,{...r,key});Object.assign(c,r);c.skinId=placeholder;
+        c.size=[r.webSize[0]*2,r.webSize[1]*2];c.asset=null;
+      });
+      if(!t.isStage)t.size=original.size;
+      drawables.set(t.drawableID,t);t.updateAllDrawableProperties();
+    }
+    for(const skin of oldSkins)renderer.destroySkin(skin);
+    started=true;vm.runtime.on('AFTER_EXECUTE',sync);
+    // The saved map is visible before the green flag starts the project.
+    sync();
+    await new Promise(resolve=>{const check=()=>{sync();if(active===0&&queue.length===0)resolve();else setTimeout(check,50);};check();});
+    document.body.dataset.lazyReady='true';
+    setInterval(sync,120);
+  };
+})();
+
+// A thin touch layer around the original Scratch game. All art, questions and
+// platform physics remain in the original project; no stage is recreated here.
+(() => {
+  document.documentElement.lang='pt-BR';
+  document.title='Guardiões da Chapada — Jogar';
+  const top=document.createElement('header');top.id='chapada-top';
+  top.innerHTML='<span id="chapada-title">Guardiões da Chapada</span><nav id="chapada-actions"><button id="map" type="button">Mapa</button><button id="sound" type="button" aria-pressed="true">Som</button><button id="help" type="button">Ajuda</button><button id="full" type="button" aria-label="Tela cheia">⛶</button></nav>';
+  document.body.prepend(top);
+  const deck=document.createElement('nav');deck.id='chapada-deck';deck.setAttribute('aria-label','Controles do jogo');
+  const left='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h-4v4H6v3H2v4h4v3h4v4h4v-7h8v-4h-8z"/></svg>';
+  const right='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4h4v3h4v4h-4v3h-4v4h-4v-7H2v-4h8z"/></svg>';
+  const jump='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v4h4v4h4v4h-8v8h-4v-8H2v-4h4V6h4z"/></svg>';
+  deck.innerHTML='<div class="control-group"><button id="left" aria-label="Andar para a esquerda">'+left+'</button><button id="right" aria-label="Andar para a direita">'+right+'</button></div><button id="run" aria-pressed="false">Correr</button><button id="jump" aria-label="Pular">'+jump+'</button><button id="open" class="gold">Abrir ponto</button><button id="play" class="gold" hidden>Explorar</button><button id="continue" class="gold" hidden>Continuar</button>';
+  document.body.append(deck);
+  // The scaffold measures #app before the header/deck are inserted. Re-measure
+  // after the grid layout settles, including inside the mobile entry iframe.
+  const resizeStage=()=>window.dispatchEvent(new Event('resize'));
+  requestAnimationFrame(()=>requestAnimationFrame(resizeStage));
+  window.addEventListener('orientationchange',()=>setTimeout(resizeStage,150));
+  const overlay=document.createElement('section');overlay.id='chapada-help';overlay.hidden=true;overlay.innerHTML='<article role="dialog" aria-modal="true" aria-labelledby="help-title"><h2 id="help-title">Sua aventura na Chapada</h2><p>Use o celular deitado para ver melhor a paisagem. No mapa, toque numa etapa e em <strong>Explorar</strong>.</p><p>Segure os botões de direção para andar. Ative <strong>Correr</strong> e toque em <strong>Pular</strong> enquanto anda. Os botões aceitam dois dedos ao mesmo tempo.</p><p>Perto de uma placa ou portal, toque em <strong>Abrir ponto</strong>. As informações e as duas atividades de cada etapa continuam no jogo. Toque nas alternativas e nas imagens para responder.</p><p>No computador, use as setas, espaço para pular e Z para correr.</p><p>Jogo original: <a href="https://scratch.mit.edu/projects/1446497571/" target="_blank" rel="noopener">Expedição Chapada</a>. Versão web com o motor <a href="https://turbowarp.org/" target="_blank" rel="noopener">TurboWarp</a>. Os créditos das imagens e do conteúdo permanecem no jogo.</p><button id="close-help" class="gold">Voltar ao jogo</button></article>';
+  document.body.append(overlay);
+  const $=id=>document.getElementById(id);
+  $('help').onclick=()=>{releaseAll();overlay.hidden=false;};
+  $('close-help').onclick=()=>overlay.hidden=true;
+  const launch=$('launch');launch.title='Toque para iniciar';launch.tabIndex=0;launch.setAttribute('role','button');launch.setAttribute('aria-label','Iniciar aventura');
+  launch.insertAdjacentHTML('beforeend','<h1 class="start-name">Guardiões da Chapada</h1><p class="start-copy">25 geossítios. Uma aventura pela geodiversidade.</p><span class="start-button">Iniciar aventura</span><p class="start-copy">Use o celular deitado · som e controles por toque</p>');
+  launch.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();launch.click();}});
+  const error=$('error');error.querySelector('h1').textContent='Não foi possível carregar o jogo';
+  error.insertAdjacentHTML('beforeend','<p>Confira sua conexão e tente novamente.</p><button id="retry">Tentar novamente</button>');$('retry').onclick=()=>location.reload();
+  const nativeActors=new Set(['Controle ←','Controle →','Controle ↑','Controle Z','Celular • PARAR','Celular • ABRIR PONTO','Celular • ANTERIOR','Celular • PRÓXIMO','Celular • CONTINUAR','Dica de plataforma','Celular • MAPA']);
+  let stage=null,mode=-1,ready=false,running=false,sound=true;
+  const pointers=new Map();
+  const get=name=>stage&&Object.values(stage.variables).find(v=>v.name===name);
+  const value=name=>get(name)?.value;
+  const set=(name,value)=>{const v=get(name);if(v)v.value=value;};
+  const broadcast=name=>vm.runtime.startHats('event_whenbroadcastreceived',{BROADCAST_OPTION:name});
+  const spriteClick=name=>{const t=vm.runtime.targets.find(t=>t.isOriginal&&t.getName()===name);if(t)vm.runtime.startHats('event_whenthisspriteclicked',null,t);};
+  function releaseAll(){pointers.clear();set('DirecaoCelular',0);set('PuloCelular',0);$('left').classList.remove('held');$('right').classList.remove('held');}
+  const updateDirection=()=>{let dir=0;for(const n of pointers.values())dir=n;set('DirecaoCelular',dir);};
+  for(const [id,direction] of [['left',-1],['right',1]]){
+    const el=$(id);
+    el.addEventListener('pointerdown',e=>{e.preventDefault();if(!ready)return;el.setPointerCapture(e.pointerId);el.classList.add('held');if(mode===1){pointers.set(e.pointerId,direction);updateDirection();}else if(mode===0||mode===18){spriteClick(direction<0?'Celular • ANTERIOR':'Celular • PRÓXIMO');}});
+    const release=e=>{pointers.delete(e.pointerId);el.classList.remove('held');updateDirection();};
+    el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',release);
+  }
+  $('jump').addEventListener('pointerdown',e=>{e.preventDefault();if(mode!==1)return;set('PuloCelular',1);setTimeout(()=>set('PuloCelular',0),170);});
+  $('run').onclick=()=>{running=!running;set('CorrerCelular',running?1:0);$('run').setAttribute('aria-pressed',String(running));};
+  $('open').onclick=()=>{releaseAll();broadcast('Celular interagir');};
+  $('map').onclick=()=>{if(!ready)return;releaseAll();spriteClick('Celular • MAPA');};
+  $('play').onclick=()=>spriteClick('Entrar na etapa');
+  $('continue').onclick=()=>{if(mode===17)spriteClick('Voltar à aventura');else if(mode===15)spriteClick('Tentar novamente');else spriteClick('Celular • CONTINUAR');};
+  $('sound').onclick=()=>{sound=!sound;spriteClick('Som ligado ou silenciado');$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'Som':'Sem som';};
+  $('full').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}}catch{} };
+  if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll();});window.addEventListener('blur',releaseAll);
+  document.addEventListener('contextmenu',e=>e.preventDefault());
+  vm.runtime.on('PROJECT_LOADED',()=>{
+    stage=vm.runtime.getTargetForStage();ready=true;document.body.dataset.loaded='true';
+    requestAnimationFrame(resizeStage);
+    // Touch controls live outside the canvas and never cover the researcher.
+    vm.runtime.on('AFTER_EXECUTE',()=>{
+      for(const t of vm.runtime.targets)if(t.isOriginal&&nativeActors.has(t.getName())&&t.visible)t.setVisible(false);
+    });
+  });
+  setInterval(()=>{
+    if(!ready)return;
+    const next=Number(value('Modo'));if(next!==mode){releaseAll();mode=next;set('CorrerCelular',running?1:0);}
+    const map=mode===0||mode===18, platform=mode===1;
+    for(const id of ['run','jump','open'])$(id).hidden=!platform;
+    for(const id of ['left','right'])$(id).hidden=!platform&&!map;
+    $('play').hidden=!map;
+    $('continue').hidden=![2,5,6,14,15,17].includes(mode)||launch.hidden===false;
+    $('map').disabled=!launch.hidden||!ready;
+    document.body.dataset.mode=String(mode);
+    document.body.dataset.worldX=String(value('MundoX'));
+    document.body.dataset.stage=String(value('Geossítio'));
+    document.body.dataset.direction=String(value('DirecaoCelular'));
+    document.body.dataset.run=String(value('CorrerCelular'));
+    document.body.dataset.jump=String(value('PuloCelular'));
+    const label=map?'Escolha uma etapa':platform?'Explore o geossítio':'Informação ou atividade';
+    $('chapada-title').textContent='Guardiões da Chapada · '+label;
+  },100);
+})();
+
+    } catch (e) {
+      handleError(e);
+    }
+  </script>
+  
+    <script>
+      const getProjectData = (function() {
+        const storage = scaffolding.storage;
+        storage.onprogress = (total, loaded) => {
+          setProgress(interpolate(0.2, 0.98, loaded / total));
+        };
+        
+        storage.addWebStore(
+          [
+            storage.AssetType.ImageVector,
+            storage.AssetType.ImageBitmap,
+            storage.AssetType.Sound,
+            storage.AssetType.Font
+          ].filter(i => i),
+          (asset) => new URL('./assets/' + asset.assetId + '.' + asset.dataFormat, location).href
+        );
+        return () => new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.onload = () => {
+          resolve(xhr.response);
+        };
+        xhr.onerror = () => {
+          if (location.protocol === 'file:') {
+            reject(new Error('Zip environment must be used on a website, not on a local file. To fix this error, use the "Plain HTML" environment instead.'));
+          } else {
+            reject(new Error('Request to load project data failed.'));
+          }
+        };
+        xhr.onprogress = (e) => {
+          if (e.lengthComputable) {
+            setProgress(interpolate(0.1, 0.2, e.loaded / e.total));
+          }
+        };
+        xhr.responseType = 'arraybuffer';
+        xhr.open('GET', "./assets/project.json");
+        xhr.send();
+      });
+      })();
+    </script>
+  <script>
+    const run = async () => {
+      const projectData = await getProjectData();
+      await scaffolding.loadProject(projectData);
+      setProgress(1);
+      loadingScreen.hidden = true;
+      if (false) {
+        scaffolding.start();
+      } else {
+        launchScreen.hidden = false;
+        launchScreen.addEventListener('click', () => {
+          launchScreen.hidden = true;
+          scaffolding.start();
+        });
+        launchScreen.focus();
+      }
+    };
+    run().catch(handleError);
+  </script>
+</body>
+</html>
