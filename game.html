@@ -192,7 +192,7 @@ body[data-portrait=true]{grid-template-rows:48px 64px minmax(0,1fr) auto}
 body[data-portrait=true] #chapada-top{padding:5px 10px;gap:8px}
 body[data-portrait=true] #chapada-title{font-size:13px;max-width:22vw;white-space:normal;line-height:1.1}
 body[data-portrait=true] #chapada-actions{gap:5px;align-items:center}
-body[data-portrait=true] #chapada-actions button{font-size:12px;padding:8px;min-height:36px}
+body[data-portrait=true] #chapada-actions button{font-size:12px;padding:7px;min-height:36px}
 body[data-portrait=true] #portrait-status{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 14px;background:#163a3e;border-bottom:1px solid #38635b}
 #portrait-place{font-size:17px;color:#ffe2a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #portrait-progress{font-size:13px;color:#d3e9d9}
@@ -209,7 +209,9 @@ body[data-portrait=true][data-playfield=true] #app .sc-canvas{width:100%!importa
 body[data-portrait=true] #loading .loading-text{font-size:22px}
 body[data-portrait=true] #launch .start-name{font-size:32px}
 
-  </style>
+  
+#chapada-top,#chapada-deck,#portrait-status{min-width:0;max-width:100%}
+</style>
   <meta name="theme-color" content="#102c30">
   
 </head>
@@ -674,7 +676,7 @@ body[data-portrait=true] #launch .start-name{font-size:32px}
           }
         };
         xhr.responseType = 'arraybuffer';
-        xhr.open('GET', "./assets/project.json?v=portrait-hd-4");
+        xhr.open('GET', "./assets/project.json?v=portrait-hd-5");
         xhr.send();
       });
       })();
