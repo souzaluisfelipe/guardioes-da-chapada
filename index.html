@@ -10,9 +10,9 @@
 </head>
 <body><main id="welcome"><article><span class="badge">25 geossítios · imagens em alta resolução</span><h1>Guardiões<br>da Chapada</h1><p>Uma aventura pela geodiversidade, agora feita para jogar com o celular em pé.</p><button id="start">Começar aventura</button><p class="hint">Câmera vertical e controles por toque. As imagens carregam conforme você explora.</p><noscript><p>Ative o JavaScript para jogar.</p></noscript></article></main>
 <iframe id="game" title="Jogo Guardiões da Chapada" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
-<aside id="fallback" hidden>O jogo não abriu?<br><a href="game.html?v=portrait-hd-3" target="_top">Abrir o jogo diretamente</a><button id="dismiss">Fechar</button></aside>
+<aside id="fallback" hidden>O jogo não abriu?<br><a href="game.html?v=portrait-hd-4" target="_top">Abrir o jogo diretamente</a><button id="dismiss">Fechar</button></aside>
 <script>
 const start=document.getElementById('start'),game=document.getElementById('game'),welcome=document.getElementById('welcome'),fallback=document.getElementById('fallback');
-start.onclick=()=>{welcome.hidden=true;game.hidden=false;game.src='game.html?v=portrait-hd-3';setTimeout(()=>{if(!game.contentDocument?.body?.dataset.lazyReady)fallback.hidden=false;},30000);};
+start.onclick=()=>{welcome.hidden=true;game.hidden=false;game.src='game.html?v=portrait-hd-4';setTimeout(()=>{if(!game.contentDocument?.body?.dataset.lazyReady)fallback.hidden=false;},30000);};
 document.getElementById('dismiss').onclick=()=>fallback.hidden=true;
 </script></body></html>
